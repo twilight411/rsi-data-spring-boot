@@ -1,6 +1,6 @@
 # RSI Spring Boot 与案例工作流
 
-本仓库包含 Spring Boot 多模块后端，以及 BIRD 与 BEAVER 各 10 道的配置、实跑结果和逐题解释。[案例交付索引](cases/README.md) · [前端](https://github.com/twilight411/rsi-data-platform)
+本仓库包含 Spring Boot 多模块后端，以及 BIRD 36 道、BEAVER 10 道的配置、实跑结果和逐题解释。[案例交付索引](cases/README.md) · [前端](https://github.com/twilight411/rsi-data-platform)
 
 ## 1. 启动 Spring Boot
 
