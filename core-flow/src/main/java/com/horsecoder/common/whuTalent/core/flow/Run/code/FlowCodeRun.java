@@ -4,7 +4,10 @@ import cc.eamon.open.flow.core.FlowEngine;
 import cc.eamon.open.flow.core.stereotype.Flow;
 import cc.eamon.open.flow.spring.FlowComponent;
 
-import java.lang.String;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
 
 
 /**
@@ -25,20 +28,19 @@ public class FlowCodeRun {
      * @result result 结果
      */
     @Flow("FLOW_CODE_RUN")
-    public void flowCodeRun(
-            String structure
-    ) {
-        // 初始化流程出参
-        String result = null;
-        // TODO：开始流程
-
-
-
-
-        // 结束流程
-        FlowEngine.instance().register("result", result);
-
+    public void flowCodeRun(String structure) throws IOException {
+        ObjectMapper json = new ObjectMapper();
+        JsonNode diagram = json.readTree(structure);
+        JsonNode elements = diagram.path("elements");
+        JsonNode links = diagram.path("links");
+        if (!elements.isArray() || !links.isArray()) {
+            throw new IllegalArgumentException("structure must contain elements and links arrays");
+        }
+        String summary = json.createObjectNode()
+                .put("diagramId", diagram.path("id").asText())
+                .put("nodeCount", elements.size())
+                .put("linkCount", links.size())
+                .toString();
+        FlowEngine.instance().register("result", summary);
     }
-
-
 }

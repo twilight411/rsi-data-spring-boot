@@ -79,3 +79,12 @@ fabric.properties
 
 application-prod*.yaml
 Dockerfile.prod*
+
+# Local database and credentials
+settings.xml
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+__pycache__/

@@ -1,0 +1,19 @@
+server:
+  address: 127.0.0.1
+  port: 30845
+
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:rsi_local;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    druid:
+      validation-query: SELECT 1
+  cloud:
+    discovery:
+      enabled: false
+
+eureka:
+  client:
+    enabled: false
